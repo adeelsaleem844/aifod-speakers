@@ -2,11 +2,329 @@
 Theme Name: AIFOD Speakers
 Theme URI: https://af.net
 Author: Adeel
-Description: Starter theme for the AIFOD speaker directory practical test. Design language modelled on af.net.
-Version: 0.1.0
+Description: Starter theme for the AIFOD speaker directory practical test. Design language modelled on af.net (Lexend typography, navy #000b33, crimson #e21e51 accent, asymmetric portrait corners).
+Version: 1.0.0
 Requires at least: 6.0
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: aifod-speakers
 */
+
+/* -------------------------------------------------------------------------
+   Design tokens — sampled from af.net
+   ------------------------------------------------------------------------- */
+:root {
+	--aifod-navy: #000b33;
+	--aifod-navy-soft: rgba(0, 11, 51, 0.7);
+	--aifod-steel: #4e667e;
+	--aifod-crimson: #e21e51;
+	--aifod-crimson-dark: #c11342;
+	--aifod-blue: #3182ce;
+	--aifod-sky: #5d9eff;
+	--aifod-bg: #f9f9f9;
+	--aifod-surface: #ffffff;
+	--aifod-line: #e0e0e0;
+	--aifod-radius-card: 12px;
+	--aifod-radius-portrait: 20px; /* applied asymmetrically, as on af.net */
+	--aifod-shadow: 0 2px 8px rgba(0, 11, 51, 0.08);
+	--aifod-shadow-hover: 0 16px 32px rgba(0, 11, 51, 0.16);
+	--aifod-font: "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--aifod-content-width: 1290px;
+}
+
+/* -------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: var(--aifod-font);
+	font-weight: 300;
+	font-size: 1rem;
+	line-height: 1.6;
+	color: var(--aifod-navy);
+	background: var(--aifod-bg);
+	-webkit-font-smoothing: antialiased;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+h1,
+h2,
+h3 {
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--aifod-navy);
+	margin: 0 0 0.5em;
+}
+
+a {
+	color: var(--aifod-blue);
+	text-decoration: none;
+}
+
+/* -------------------------------------------------------------------------
+   Header / footer
+   ------------------------------------------------------------------------- */
+.site-header {
+	background: var(--aifod-surface);
+	border-bottom: 1px solid var(--aifod-line);
+}
+
+.site-header__inner {
+	max-width: var(--aifod-content-width);
+	margin: 0 auto;
+	padding: 1rem 1.5rem;
+	display: flex;
+	align-items: center;
+}
+
+.site-header__brand {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	color: var(--aifod-navy);
+}
+
+.site-header__logo-mark {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	background: var(--aifod-navy);
+	color: #ffffff;
+	font-weight: 700;
+	font-size: 1.35rem;
+	border-radius: 0;
+	border-top-right-radius: 14px;
+	border-bottom-left-radius: 14px;
+}
+
+.site-header__brand-text {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.25;
+}
+
+.site-header__name {
+	font-weight: 700;
+	font-size: 1.15rem;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.site-header__tagline {
+	font-size: 0.78rem;
+	font-weight: 400;
+	color: var(--aifod-steel);
+}
+
+.site-footer {
+	background: var(--aifod-navy);
+	color: rgba(255, 255, 255, 0.85);
+	margin-top: 4rem;
+}
+
+.site-footer__inner {
+	max-width: var(--aifod-content-width);
+	margin: 0 auto;
+	padding: 2rem 1.5rem;
+	font-size: 0.9rem;
+	font-weight: 300;
+}
+
+/* -------------------------------------------------------------------------
+   Hero
+   ------------------------------------------------------------------------- */
+.hero {
+	background: linear-gradient(135deg, var(--aifod-navy) 0%, #003153 100%);
+	color: #ffffff;
+	padding: 4.5rem 1.5rem 5rem;
+	text-align: center;
+}
+
+.hero__inner {
+	max-width: 842px;
+	margin: 0 auto;
+}
+
+.hero__eyebrow {
+	display: inline-block;
+	margin: 0 0 1rem;
+	padding: 0.35rem 1rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: #ffffff;
+	background: var(--aifod-crimson);
+	border-radius: 0;
+	border-top-right-radius: 10px;
+	border-bottom-left-radius: 10px;
+}
+
+.hero__title {
+	color: #ffffff;
+	font-size: clamp(2.25rem, 1.728rem + 1.63vw, 3rem);
+	margin-bottom: 0.4em;
+}
+
+.hero__subtitle {
+	color: rgba(255, 255, 255, 0.8);
+	font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+	font-weight: 300;
+	margin: 0;
+}
+
+/* -------------------------------------------------------------------------
+   Speakers section
+   ------------------------------------------------------------------------- */
+.speakers {
+	padding: 3.5rem 1.5rem 1rem;
+}
+
+.speakers__inner {
+	max-width: var(--aifod-content-width);
+	margin: 0 auto;
+}
+
+.speakers__empty {
+	background: var(--aifod-surface);
+	border: 1px dashed var(--aifod-line);
+	border-radius: var(--aifod-radius-card);
+	padding: 4rem 2rem;
+	text-align: center;
+	color: var(--aifod-steel);
+}
+
+.speakers__empty h2 {
+	margin-bottom: 0.25em;
+}
+
+.speakers__empty p {
+	margin: 0;
+}
+
+/* -------------------------------------------------------------------------
+   Speaker grid — 3 columns desktop, 2 tablet, 1 below 768px
+   ------------------------------------------------------------------------- */
+.speaker-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2rem;
+}
+
+@media (max-width: 1023px) {
+	.speaker-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 767px) {
+	.speaker-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* -------------------------------------------------------------------------
+   Speaker card
+   ------------------------------------------------------------------------- */
+.speaker-card {
+	display: flex;
+	flex-direction: column;
+	background: var(--aifod-surface);
+	border: 1px solid var(--aifod-line);
+	border-radius: var(--aifod-radius-card);
+	box-shadow: var(--aifod-shadow);
+	overflow: hidden;
+	transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.speaker-card:hover {
+	transform: translateY(-6px) scale(1.02);
+	box-shadow: var(--aifod-shadow-hover);
+	border-color: var(--aifod-crimson);
+}
+
+.speaker-card__media {
+	padding: 1.25rem 1.25rem 0;
+}
+
+/* Asymmetric corner treatment lifted from the af.net speaker directory. */
+.speaker-card__portrait {
+	width: 100%;
+	aspect-ratio: 5 / 6;
+	object-fit: cover;
+	border-radius: 0;
+	border-top-right-radius: var(--aifod-radius-portrait);
+	border-bottom-left-radius: var(--aifod-radius-portrait);
+	border: 2px solid var(--aifod-line);
+	transition: border-color 0.25s ease;
+}
+
+.speaker-card:hover .speaker-card__portrait {
+	border-color: var(--aifod-crimson);
+}
+
+.speaker-card__portrait--placeholder {
+	display: grid;
+	place-items: center;
+	background: linear-gradient(135deg, var(--aifod-navy) 0%, #003153 100%);
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 3.5rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+}
+
+.speaker-card__body {
+	padding: 1.25rem 1.5rem 1.5rem;
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+}
+
+.speaker-card__name {
+	font-size: 1.2rem;
+	margin-bottom: 0.35rem;
+	position: relative;
+	padding-bottom: 0.6rem;
+}
+
+.speaker-card__name::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 2.25rem;
+	height: 3px;
+	background: var(--aifod-crimson);
+	transition: width 0.25s ease;
+}
+
+.speaker-card:hover .speaker-card__name::after {
+	width: 4.5rem;
+}
+
+.speaker-card__job-title {
+	margin: 0.35rem 0 0;
+	font-size: 0.92rem;
+	font-weight: 500;
+	color: rgba(0, 11, 51, 0.85);
+}
+
+.speaker-card__organization {
+	margin: 0.15rem 0 0;
+	font-size: 0.88rem;
+	font-weight: 300;
+	color: var(--aifod-steel);
+}
