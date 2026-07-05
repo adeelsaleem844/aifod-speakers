@@ -71,6 +71,40 @@ get_header();
 		</div>
 	</section>
 
+	<div class="booking-modal" id="aifod-booking-modal" hidden
+		role="dialog" aria-modal="true" aria-labelledby="aifod-booking-title">
+		<div class="booking-modal__dialog">
+			<button type="button" class="booking-modal__close" data-aifod-close
+				aria-label="<?php esc_attr_e( 'Close booking form', 'aifod-speakers' ); ?>">&times;</button>
+
+			<h2 class="booking-modal__title" id="aifod-booking-title"><?php esc_html_e( 'Book a Meeting', 'aifod-speakers' ); ?></h2>
+			<p class="booking-modal__speaker">
+				<?php esc_html_e( 'with', 'aifod-speakers' ); ?>
+				<strong id="aifod-booking-speaker-name"></strong>
+			</p>
+
+			<form id="aifod-booking-form" novalidate>
+				<input type="hidden" name="speaker_id" value="" />
+
+				<p class="booking-modal__field">
+					<label for="aifod-visitor-name"><?php esc_html_e( 'Your Name', 'aifod-speakers' ); ?></label>
+					<input type="text" id="aifod-visitor-name" name="visitor_name" required
+						autocomplete="name" maxlength="200" />
+				</p>
+
+				<p class="booking-modal__field">
+					<label for="aifod-visitor-email"><?php esc_html_e( 'Your Email', 'aifod-speakers' ); ?></label>
+					<input type="email" id="aifod-visitor-email" name="visitor_email" required
+						autocomplete="email" maxlength="200" />
+				</p>
+
+				<button type="submit" class="booking-modal__submit"><?php esc_html_e( 'Request Meeting', 'aifod-speakers' ); ?></button>
+			</form>
+
+			<p class="booking-modal__feedback" id="aifod-booking-feedback" role="status" aria-live="polite"></p>
+		</div>
+	</div>
+
 </main>
 <?php
 get_footer();

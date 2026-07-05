@@ -51,5 +51,13 @@ $aifod_organization = get_post_meta( $aifod_speaker_id, '_aifod_organization', t
 		<?php if ( $aifod_organization ) : ?>
 			<p class="speaker-card__organization"><?php echo esc_html( $aifod_organization ); ?></p>
 		<?php endif; ?>
+
+		<div class="speaker-card__actions">
+			<button type="button" class="speaker-card__book"
+				data-speaker-id="<?php echo esc_attr( (string) $aifod_speaker_id ); ?>"
+				data-speaker-name="<?php echo esc_attr( $aifod_name ); ?>">
+				<?php esc_html_e( 'Book a Meeting', 'aifod-speakers' ); ?>
+			</button>
+		</div>
 	</div>
 </article>
