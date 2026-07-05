@@ -35,6 +35,24 @@ get_header();
 			?>
 
 			<?php if ( $aifod_speakers_query->have_posts() ) : ?>
+
+				<?php $aifod_organizations = aifod_get_speaker_organizations(); ?>
+				<?php if ( $aifod_organizations ) : ?>
+					<div class="speakers__toolbar">
+						<label class="speakers__filter-label" for="aifod-org-filter">
+							<?php esc_html_e( 'Filter by Organization', 'aifod-speakers' ); ?>
+						</label>
+						<select class="speakers__filter-select" id="aifod-org-filter">
+							<option value=""><?php esc_html_e( 'All organizations', 'aifod-speakers' ); ?></option>
+							<?php foreach ( $aifod_organizations as $aifod_org ) : ?>
+								<option value="<?php echo esc_attr( $aifod_org ); ?>"><?php echo esc_html( $aifod_org ); ?></option>
+							<?php endforeach; ?>
+						</select>
+					</div>
+				<?php endif; ?>
+
+				<p class="speakers__status" id="aifod-filter-status" role="status" aria-live="polite"></p>
+
 				<div class="speaker-grid" id="aifod-speaker-grid">
 					<?php
 					while ( $aifod_speakers_query->have_posts() ) {

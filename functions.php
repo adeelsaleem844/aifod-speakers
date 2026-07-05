@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'AIFOD_THEME_VERSION', '1.0.0' );
 
 require_once get_template_directory() . '/inc/cpt-speaker.php';
+require_once get_template_directory() . '/inc/ajax.php';
 
 /**
  * Theme supports.
@@ -43,6 +44,32 @@ function aifod_enqueue_assets() {
 		array( 'aifod-fonts' ),
 		(string) filemtime( get_template_directory() . '/style.css' )
 	);
+
+	if ( is_front_page() ) {
+		wp_enqueue_script(
+			'aifod-main',
+			get_template_directory_uri() . '/assets/js/main.js',
+			array(),
+			(string) filemtime( get_template_directory() . '/assets/js/main.js' ),
+			true
+		);
+
+		wp_localize_script(
+			'aifod-main',
+			'aifodData',
+			array(
+				'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
+				'filterNonce'  => wp_create_nonce( 'aifod_filter_speakers' ),
+				'bookingNonce' => wp_create_nonce( 'aifod_submit_booking' ),
+				'i18n'         => array(
+					'loading'   => __( 'Loading speakers…', 'aifod-speakers' ),
+					'noResults' => __( 'No speakers found for this organization.', 'aifod-speakers' ),
+					'error'     => __( 'Something went wrong. Please try again.', 'aifod-speakers' ),
+					'sending'   => __( 'Sending…', 'aifod-speakers' ),
+				),
+			)
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'aifod_enqueue_assets' );
 

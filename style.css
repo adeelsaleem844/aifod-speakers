@@ -216,6 +216,64 @@ a {
 }
 
 /* -------------------------------------------------------------------------
+   Filter toolbar
+   ------------------------------------------------------------------------- */
+.speakers__toolbar {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+	margin-bottom: 1.5rem;
+}
+
+.speakers__filter-label {
+	font-size: 0.85rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--aifod-navy-soft);
+}
+
+.speakers__filter-select {
+	font-family: var(--aifod-font);
+	font-size: 0.95rem;
+	font-weight: 400;
+	color: var(--aifod-navy);
+	background: var(--aifod-surface);
+	border: 1px solid var(--aifod-line);
+	border-radius: 0;
+	border-top-right-radius: 10px;
+	border-bottom-left-radius: 10px;
+	padding: 0.6rem 2.25rem 0.6rem 1rem;
+	min-width: 280px;
+	max-width: 100%;
+	cursor: pointer;
+	appearance: none;
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000b33' stroke-width='2'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 0.9rem center;
+}
+
+.speakers__filter-select:focus {
+	outline: none;
+	border-color: var(--aifod-crimson);
+	box-shadow: 0 0 0 3px rgba(226, 30, 81, 0.15);
+}
+
+.speakers__status {
+	min-height: 1.4em;
+	margin: 0 0 1rem;
+	font-size: 0.95rem;
+	color: var(--aifod-steel);
+}
+
+.speaker-grid.is-loading {
+	opacity: 0.45;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+}
+
+/* -------------------------------------------------------------------------
    Speaker grid — 3 columns desktop, 2 tablet, 1 below 768px
    ------------------------------------------------------------------------- */
 .speaker-grid {
